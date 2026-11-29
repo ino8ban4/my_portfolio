@@ -1,28 +1,21 @@
-## ArgoCD (minikube, ローカル開発用)
+# Blog (API + Frontend)
 
-### インストール
-```bash
-kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-```
+学習用の小さなブログアプリです。アプリそのものより、**動かす基盤(CI/CD・GitOps・Kubernetes)の学習**が目的です。
 
-### 初期管理者パスワードの取得
-値は保存せず、都度このコマンドで取得する。
+## 構成
+| ディレクトリ | 内容 |
+|---|---|
+| `api/` | Fastify + Prisma + PostgreSQL の REST API (TypeScript) |
+| `frontend/` | Next.js のフロントエンド |
+| `k8s/app/` | ArgoCD が同期するマニフェスト |
+| `k8s/argocd/` | ArgoCD の Application 定義とセットアップメモ |
+| `k8s/secrets/` | Secret の雛形(本物は Git 管理外) |
 
-```bash
-kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
-```
+## 動かし方
+- ローカル開発: [api/README.md](api/README.md)
+- Kubernetes: GitHub Actions がイメージを GHCR に push → ArgoCD が `k8s/app/` を自動同期
 
-ユーザー名: `admin`
-
-### UIへのアクセス(port-forward)
-```bash
-kubectl port-forward svc/argocd-server -n argocd 8080:443
-```
-
-ブラウザで `https://localhost:8080` にアクセス(自己署名証明書のため警告が出るが「アクセスする」で進める)。
-
-### kubectlの接続先について
-`kubectl`はカレントディレクトリに依存せず、`~/.kube/config`の`current-context`を見て動作する。
-今はminikubeのみ登録されているため意識不要だが、複数クラスタを扱う場合は
-`kubectl config get-contexts` / `kubectl config use-context <名前>` で切り替えが必要になる。
+## 設計上のポイント
+- **Secret を Git に置かない**: 雛形 + `Prune=false` で、ArgoCD に消されない ([k8s/secrets/README.md](k8s/secrets/README.md))
+- **DB マイグレーション**: initContainer で `prisma migrate deploy`(冪等)
+- **CI**: Vitest → ビルド → Playwright E2E
