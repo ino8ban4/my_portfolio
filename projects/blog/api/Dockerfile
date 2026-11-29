@@ -19,5 +19,6 @@ RUN npm ci --omit=dev
 
 COPY --from=builder /workspace/dist ./dist
 COPY --from=builder /workspace/src/generated ./src/generated
+COPY --from=builder /workspace/prisma ./prisma
 
 CMD ["npm", "start"]
