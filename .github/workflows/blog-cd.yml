@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'projects/blog/api/**'
-      - 'projects/blog/frontend/**'
+      - "projects/blog/api/**"
+      - "projects/blog/frontend/**"
   workflow_dispatch:
 
 permissions:
@@ -51,3 +51,24 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
+
+  update-manifests:
+    needs: build-and-push
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update image tags and push
+        run: |
+          TAG="sha-$(echo "${GITHUB_SHA}" | cut -c1-7)"
+          sed -i -E "s|(ghcr.io/ino8ban4/blog-api:).*|\1${TAG}|" projects/blog/k8s/app/api/deployment.yaml
+          sed -i -E "s|(ghcr.io/ino8ban4/blog-frontend:).*|\1${TAG}|" projects/blog/k8s/app/frontend/deployment.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/blog/k8s/app/api/deployment.yaml projects/blog/k8s/app/frontend/deployment.yaml
+          git diff --cached --quiet || git commit -m "chore: update image tags to ${TAG}"
+          git pull --rebase origin main
+          git push
