@@ -26,3 +26,13 @@ kubectl port-forward svc/argocd-server -n argocd 8080:443
 `kubectl`はカレントディレクトリに依存せず、`~/.kube/config`の`current-context`を見て動作する。
 今はminikubeのみ登録されているため意識不要だが、複数クラスタを扱う場合は
 `kubectl config get-contexts` / `kubectl config use-context <名前>` で切り替えが必要になる。
+
+## kubeadm(AWS)での注意点
+`kubectl apply` だけだと、`applicationsets.argoproj.io` の CRD が annotation のサイズ上限(262144バイト)を超えて適用に失敗し、`argocd-applicationset-controller` が CrashLoopBackOff になった。
+`--server-side` を付けて適用すると解決した。
+
+```bash
+kubectl apply -n argocd --server-side -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+```
+
+トラブルシューティングの詳細は [学習ログ 2026-08](../../../../docs/learning-logs/2026-08.md) を参照。
