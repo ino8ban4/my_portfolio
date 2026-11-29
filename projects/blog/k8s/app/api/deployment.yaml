@@ -12,6 +12,13 @@ spec:
       labels:
         app: blog-api
     spec:
+      initContainers:
+        - name: migrate
+          image: ghcr.io/ino8ban4/blog-api:latest
+          command: ["npx", "prisma", "migrate", "deploy"]
+          envFrom:
+            - secretRef:
+                name: blog-api-secret
       containers:
         - name: api
           image: ghcr.io/ino8ban4/blog-api:latest
@@ -20,4 +27,3 @@ spec:
           envFrom:
             - secretRef:
                 name: blog-api-secret
-
