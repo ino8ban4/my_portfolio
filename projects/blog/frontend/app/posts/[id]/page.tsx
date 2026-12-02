@@ -1,3 +1,4 @@
+import { API_URL } from "@/lib/api";
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { SubmitButton } from '../../components/SubmitButton'
@@ -5,7 +6,7 @@ import { SubmitButton } from '../../components/SubmitButton'
 async function deletePost(id: string) {
   'use server'
   
-  await fetch(`http://api:3000/posts/${id}`, {
+  await fetch(`${API_URL}/posts/${id}`, {
     method: 'DELETE',
   })
 
@@ -18,8 +19,7 @@ type Props = {
 
 export default async function PostPage({ params }: Props) {
   const { id } = await params;
-  const res = await fetch(`http://api:3000/posts/${id}`);
-  const post = await res.json();
+  const res = await fetch(`${API_URL}/posts/${id}`); const post = await res.json();
   
   const deletePostWithId = deletePost.bind(null, id)
 

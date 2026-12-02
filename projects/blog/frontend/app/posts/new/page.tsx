@@ -1,3 +1,4 @@
+import { API_URL } from "@/lib/api";
 import { redirect } from 'next/navigation'
 import { FormField } from '../../components/FormField'
 import { FormTextarea } from '../../components/FormTextarea'
@@ -10,7 +11,7 @@ async function createPost(formData: FormData) {
   const content = formData.get('content') as string;
   const published = formData.get('published') === 'true';
 
-  await fetch('http://api:3000/posts' , {
+  await fetch(`${API_URL}/posts`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json'},
     body: JSON.stringify({title, content, published})

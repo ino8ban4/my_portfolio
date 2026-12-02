@@ -22,4 +22,5 @@ spec:
               value: "3001"
             - name: HOSTNAME
               value: "0.0.0.0"
-
+            - name: API_URL
+              value: "http://blog-api:3000"
