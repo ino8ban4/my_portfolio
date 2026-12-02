@@ -1,3 +1,4 @@
+import { API_URL } from "@/lib/api";
 import { redirect } from 'next/navigation'
 import { FormField } from '../../../components/FormField'
 import { FormTextarea } from '../../../components/FormTextarea'
@@ -13,7 +14,7 @@ async function editPost(id: string, formData: FormData){
   const content = formData.get('content') as string;
   const published = formData.get('published') === 'true';
 
-  await fetch(`http://api:3000/posts/${id}`, {
+  await fetch(`${API_URL}/posts/${id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json'},
     body: JSON.stringify({title, content, published})
@@ -26,7 +27,7 @@ async function editPost(id: string, formData: FormData){
 
 export default async function EditPostPage({ params }: Props) {
   const { id } = await params;
-  const res = await fetch(`http://api:3000/posts/${id}`);
+  const res = await fetch(`${API_URL}/posts/${id}`);
   const post = await res.json();
 
   const editPostWithId = editPost.bind(null, id);
