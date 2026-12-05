@@ -16,3 +16,13 @@
   - ブラウザに見えるのは NEXT_PUBLIC_*。API_URL はサーバー側のみ
   - Running でも動作確認は別（トップ 200 とブラウザ操作で確認）
   - DB のデータを持つのは postgres の Pod とボリューム（initContainer ではない）
+
+## 2026-12-06 #75 frontend の API_URL 化（確定）
+- 範囲：API_URL（Compose / k8s）、NEXT_PUBLIC_* とサーバー専用変数、Service の呼び名（metadata.name + port）、Running と動作の違い
+- 結果：1回目 2/5（40%）→ 2回目 2.5/4（約63%）→ 3回目 4/5（80%）で合格
+- 間違えた点：
+  - Service を呼ぶ名前は metadata.name（selector のラベル値ではない）。3回目で解消
+  - ブラウザに見えるのは NEXT_PUBLIC_*
+  - サーバー側 fetch だから NEXT_PUBLIC_ にしなくてよい理由は、まだ弱い
+  - Running でも動作確認は別（トップ 200 とブラウザ操作）
+- 備考：2回目の R5（initContainer と DB のデータ）は範囲外のため除外。3回目の T5 は前提（API_URL の値）の記載漏れがあり、条件付きの回答を正解として採点（12/5 の記録がある場合は、本記録を正とする）
