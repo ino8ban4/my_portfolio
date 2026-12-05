@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/ino8ban4/blog-frontend:sha-bb9540f
+          image: ghcr.io/ino8ban4/blog-frontend:sha-16bac44
           ports:
             - containerPort: 3001
           env:
