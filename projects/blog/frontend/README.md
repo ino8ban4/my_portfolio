@@ -19,10 +19,6 @@ Docker Compose で API・DB と一緒に起動します(手順は [../api/README
 - `Dockerfile`: 本番用 / `Dockerfile.dev`: 開発・E2E 用
 - main への push で、GitHub Actions がイメージを GHCR に push → ArgoCD が `k8s/app/` を同期
 
-## 既知の課題
-- API の接続先 URL がコードに直書きです。Compose のサービス名(`api`)と Kubernetes の Service 名(`blog-api`)が異なるため、環境変数化が必要です。
-  - 環境変数を実装し、Compose サービスはデフォルト名としてapiを割り当て、Serviceはk8sのenvに定義し名前解決させた
-
 ## 環境変数
 | 名前 | 用途 | 未設定時 | k8s での値 |
 |---|---|---|---|
