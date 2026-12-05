@@ -14,14 +14,14 @@ spec:
     spec:
       initContainers:
         - name: migrate
-          image: ghcr.io/ino8ban4/blog-api:sha-16bac44
+          image: ghcr.io/ino8ban4/blog-api:sha-2f6fd45
           command: ["npx", "prisma", "migrate", "deploy"]
           envFrom:
             - secretRef:
                 name: blog-api-secret
       containers:
         - name: api
-          image: ghcr.io/ino8ban4/blog-api:sha-16bac44
+          image: ghcr.io/ino8ban4/blog-api:sha-2f6fd45
           ports:
             - containerPort: 3000
           envFrom:
