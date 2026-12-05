@@ -24,4 +24,4 @@ Docker Compose で API・DB と一緒に起動します(手順は [../api/README
 |---|---|---|---|
 | `API_URL` | frontend（サーバー側）が api に接続するときの URL | `http://api:3000` | `http://blog-api:3000`（`k8s/app/frontend/deployment.yaml` の `env` で設定） |
 
-Compose のサービス名（`api`）と k8s の Service 名（`blog-api`）が異なるため、接続先を環境変数 `
+Compose のサービス名（`api`）と k8s の Service 名（`blog-api`）が異なるため、接続先を環境変数 `API_URL` で切り替えます。設定されていればその値を、未設定ならデフォルト値を使います。`API_URL` はサーバー側で読み込まれ、ブラウザには公開されません。
