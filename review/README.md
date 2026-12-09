@@ -9,4 +9,4 @@
 - exams/: 年末の一斉テストなど
 - 月初に、前月の弱点だけを再テストする(間隔を空けた想起)
 - 年末(2026-12)に、全範囲の一斉テストを行う
-- 演習(コードを書く問題)は platform-engineering/projects/exercises/ に置き、結果は results.md に記録する
+- 演習(コードを書く問題)はリポジトリ直下の exercises/ に置き、結果は results.md に記録する
