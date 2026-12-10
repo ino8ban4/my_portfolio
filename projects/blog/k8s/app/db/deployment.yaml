@@ -7,6 +7,8 @@ metadata:
   name: blog-postgres
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: blog-postgres
@@ -30,4 +32,3 @@ spec:
         - name: postgres-storage
           persistentVolumeClaim:
             claimName: blog-postgres-pvc
-
