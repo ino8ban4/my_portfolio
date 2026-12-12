@@ -44,3 +44,11 @@
 - 点数: 80%
 - 間違えた点: （記録なし）
 - 備考: 12/9 に学習ログから転記
+
+## 2026-12-11 #80 DBのDeploymentを strategy: Recreate にする
+- 範囲：RollingUpdate と Recreate の違い、strategy と template の関係、rollout restart、ステートレスAPIとDBの使い分け
+- 点数：4.5/5（90%）で合格
+- 間違えた点：
+  - rollout restart は「templateの内容で作り直す」ではなく、templateに再起動用のannotation（日時）を足して、テンプレートが変わった扱いにして入れ替えを起こす（中身は同じ）
+- 弱点：Recreate のデメリットとして「新Podが失敗しても旧Podが残らない」点まで言えると良い
+- 備考：strategy の変更だけではPodは再作成されない（きっかけは template の変更、strategy は入れ替えのやり方）
