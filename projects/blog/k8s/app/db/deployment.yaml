@@ -4,9 +4,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: blog-postgres
+  name: blog-postgres-deploy
 spec:
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
