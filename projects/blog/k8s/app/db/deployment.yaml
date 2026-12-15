@@ -6,7 +6,7 @@ kind: Deployment
 metadata:
   name: blog-postgres
 spec:
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   selector:
