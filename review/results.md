@@ -52,3 +52,13 @@
   - rollout restart は「templateの内容で作り直す」ではなく、templateに再起動用のannotation（日時）を足して、テンプレートが変わった扱いにして入れ替えを起こす（中身は同じ）
 - 弱点：Recreate のデメリットとして「新Podが失敗しても旧Podが残らない」点まで言えると良い
 - 備考：strategy の変更だけではPodは再作成されない（きっかけは template の変更、strategy は入れ替えのやり方）
+
+## 2026-12-15 #77 P4 postgres の Deployment 改名（blog-postgres → blog-postgres-deploy）
+- 範囲：Argo CD の prune／selfHeal、改名時の新旧 Deployment の重なり、Recreate の守備範囲、2段階の手順（replicas: 0 → 改名）、pg_dump の位置づけ
+- 結果：1回目 1/5（20%）→ 再テスト 3.5/5（70%）→ 最終 2/2 で合格
+- 間違えた点：
+  - 改名 PR を merge すると、新旧の Deployment が同時に存在し、同じ PV を触る恐れがある点を、バックアップの話と取り違えた
+  - kubectl scale / edit で止められない理由は、selfHeal が Git の内容に戻すから（名前の検知とは無関係）
+  - Recreate は同じ Deployment 内の入れ替えの設定で、Deployment をまたぐ改名には効かない
+  - prune: true のとき、旧 Deployment は新の作成後に Argo CD が削除する
+- 備考：Q4（変えなかったもの）は問いが曖昧だったため、replicas は最終的に変更なしとして半点とした
