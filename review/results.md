@@ -62,3 +62,11 @@
   - Recreate は同じ Deployment 内の入れ替えの設定で、Deployment をまたぐ改名には効かない
   - prune: true のとき、旧 Deployment は新の作成後に Argo CD が削除する
 - 備考：Q4（変えなかったもの）は問いが曖昧だったため、replicas は最終的に変更なしとして半点とした
+
+## 2026-12-15 #77 P5 Argo CD の Application 名（blog-api → blog）
+- 範囲：Application 名の入れ替え、finalizer と削除の影響、source.path と同期対象、旧を先に消す理由、Pod の AGE による確認
+- 結果：1回目 3/5（60%）→ 再テスト 2.5/3（約83%）で合格
+- 間違えた点：
+  - Application 名の変更は「改名」ではなく、新を作り旧を削除する「入れ替え」
+  - application.yaml は source.path（k8s/app）の外にあるため、merge では反映されず、手で kubectl apply が必要（マニフェストとイメージは無関係）
+  - 旧を先に消す理由は、DB への書き込みの不整合ではなく、新旧の Application が同じリソースを同時に管理して取り合いになるのを避けるため
