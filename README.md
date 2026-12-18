@@ -77,7 +77,8 @@ Issueを立てる → 解説 → 手を動かす → 理解テスト → Issue�
 |---|---|
 | `projects/blog/` | BlogAPI(api / frontend / k8s) |
 | `platform-engineering/` | インフラ周りのプロジェクト(Terraform、ArgoCD、監視、自動停止など) |
-| `review/` | 理解テストの結果とトピック |
+| `archive/review/` | 過去の理解テスト結果とトピック（アーカイブ） |
+| `exercises/` | 演習（問題・実装・回答・採点を1フォルダにまとめる） |
 | `docs/` | 学習ログ |
 | `archive/` | 基礎学習の旧プロジェクト(React、TypeScript) |
 | `exercises/` | 演習の置き場(今後追加) |
