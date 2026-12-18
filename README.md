@@ -69,7 +69,7 @@ Issueを立てる → 解説 → 手を動かす → 理解テスト → Issue�
 目的は「作ること」ではなく「理解すること」です。
 
 - 学習ログ: [`docs/learning-logs/`](docs/learning-logs/)
-- 理解テストの結果と弱点: [`review/`](review/)
+- 理解テストの結果と弱点: [`archive/review/`](archive/review/)（過去分。以降は学習ログと、各 exercises の `REVIEW.md`）
 
 ## 🗂️ ディレクトリ構成
 
