@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    type: web
+    env: prod
+  name: web-a
+spec:
+  containers:
+    - image: nginx:1.27
+      name: web-a
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    type: web
+    env: staging
+  name: web-b
+spec:
+  containers:
+    - image: nginx:1.27
+      name: web-b
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    type: db
+    env: prod
+  name: db-a
+spec:
+  containers:
+    - image: nginx:1.27
+      name: db-a
