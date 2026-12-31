@@ -15,7 +15,6 @@ Deployment が ReplicaSet を介して Pod を維持する関係を、手を動�
 - イメージは `nginx:1.27`
 - replicas は 3
 - ラベルは、自分で設計する（selector と Pod テンプレートのラベルが、一致していること）
-- マニフェストは、`kubectl create --dry-run` などで生成せず、自分で書く
 
 ## 手順と合格条件
 1. apply して、`kubectl get deploy,rs,pods` で、3つの Pod が Running になる
